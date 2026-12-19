@@ -1,0 +1,27 @@
+[ moleculetype ]
+; molname       nrexcl
+CL              1
+
+[ atoms ]
+; id    at type         res nr  residu name     at name  cg nr  charge
+1       Cl-_tip3p        1       CL              CL       1      -1.000000
+
+
+[ moleculetype ]
+; molname       nrexcl
+MG              1
+
+[ atoms ]
+; id    at type         res nr  residu name     at name  cg nr  charge
+1       Mg2+_tip3p        1       MG              MG       1      +2.000000
+
+
+[ moleculetype ]
+; molname       nrexcl
+NA              1
+
+[ atoms ]
+; id    at type         res nr  residu name     at name  cg nr  charge
+1       Na+_tip3p        1       NA              NA       1      +1.000000
+
+

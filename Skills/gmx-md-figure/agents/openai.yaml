@@ -1,0 +1,4 @@
+interface:
+  display_name: "分子动力学与科研出图"
+  short_description: "用 GROMACS 运行与续跑模拟，复算蛋白配体轨迹并导出科研图"
+  default_prompt: "请用 $gmx-md-figure 复算 9IHN 示例，核对三个重复并输出科研图与中文结果。"

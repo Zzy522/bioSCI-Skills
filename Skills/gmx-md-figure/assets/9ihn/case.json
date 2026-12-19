@@ -1,0 +1,121 @@
+{
+  "name": "NLRP3 · BAL-1516 (9IHN)",
+  "reference": "start_solute.gro",
+  "mapping": "index.json",
+  "fit_A": 8,
+  "contact_A": 4,
+  "window_ps": [
+    1000,
+    2000
+  ],
+  "replicates": [
+    {
+      "id": "r73121",
+      "segments": [
+        {
+          "file": "trajectories/r73121/md.xtc",
+          "start": 0,
+          "end": 250,
+          "stride": 2
+        },
+        {
+          "file": "trajectories/r73121/solute_10ps.xtc",
+          "start": 260,
+          "end": 2000,
+          "stride": 10
+        }
+      ],
+      "table": "trajectories/r73121/frame.csv"
+    },
+    {
+      "id": "r73123",
+      "segments": [
+        {
+          "file": "trajectories/r73123/md.xtc",
+          "start": 0,
+          "end": 250,
+          "stride": 2
+        },
+        {
+          "file": "trajectories/r73123/solute_10ps.xtc",
+          "start": 260,
+          "end": 2000,
+          "stride": 10
+        }
+      ],
+      "table": "trajectories/r73123/frame.csv"
+    },
+    {
+      "id": "r73127",
+      "segments": [
+        {
+          "file": "trajectories/r73127/md.xtc",
+          "start": 0,
+          "end": 250,
+          "stride": 2
+        },
+        {
+          "file": "trajectories/r73127/solute_10ps.xtc",
+          "start": 260,
+          "end": 2000,
+          "stride": 10
+        }
+      ],
+      "table": "trajectories/r73127/frame.csv"
+    }
+  ],
+  "archive": true,
+  "dt_ps": 0.002,
+  "chiral": [
+    [
+      13468,
+      13466,
+      13469,
+      13470
+    ]
+  ],
+  "distances": {
+    "mg_thr": [
+      [
+        13505
+      ],
+      [
+        1346
+      ]
+    ],
+    "mg_adp": [
+      [
+        13505
+      ],
+      [
+        13410,
+        13411,
+        13412,
+        13413,
+        13414,
+        13415,
+        13416,
+        13417,
+        13418,
+        13419,
+        13422,
+        13424,
+        13425,
+        13427,
+        13428,
+        13430,
+        13431,
+        13432,
+        13433,
+        13436,
+        13437,
+        13439,
+        13440,
+        13441,
+        13443,
+        13445,
+        13447
+      ]
+    ]
+  }
+}

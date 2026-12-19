@@ -1,0 +1,6 @@
+numpy>=2.0,<3
+scipy>=1.13
+mdtraj>=1.11,<2
+matplotlib>=3.9
+PyMuPDF>=1.24
+Pillow>=10

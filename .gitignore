@@ -1,5 +1,6 @@
 .venv/
 .venv-vina/
+.venv-md/
 __pycache__/
 *.py[cod]
 /results/

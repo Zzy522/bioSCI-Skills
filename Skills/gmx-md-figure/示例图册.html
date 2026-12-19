@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NLRP3 × BAL-1516 · 分子动力学图册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152e47;background:#f2f6f7;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#092039;color:#f7faff;border-bottom:5px solid #46bbab}
+main,header>div,footer{max-width:1090px;margin:auto;padding:40px 5%}
+small{color:#75e8d2;font:bold 14px/2 monospace;letter-spacing:.13em}
+h1{font-size:clamp(28px,5vw,50px);margin:14px 0;line-height:1.2}h2{font-size:clamp(22px,3vw,33px);margin:0}
+p{margin:12px 0}header p{color:#ccdae8}b{color:#f9c468}nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+a{color:#205c86;font-weight:600;text-underline-offset:4px}article{margin:0 0 50px}img{display:block;width:100%;margin:18px 0}
+footer{padding-top:0}article nav{border-top:1px solid #c7d5de;padding-top:12px}aside{color:#48647d}code{font-size:15px}
+</style>
+<header><div><small>GMX-MD-FIGURE　 /　 PDB 9IHN</small><h1>NLRP3 × BAL-1516</h1>
+<p>三条独立初速度轨迹，每条 2 ns。最后 1 ns，配体重原子 RMSD 为 <b>0.86 ± 0.05 Å</b>，按重复均值计算平均值与样本标准差。</p></div></header>
+<main>
+<article><h2>结合姿势如何变化？</h2>
+<p>仅用起始配体 8 Å 内的口袋主链对齐。曲线依次显示配体与口袋的位移、起始接触保留率、最近蛋白距离。每点为 50 ps 窗口的均值。</p>
+<a href="assets/figures/Dynamics.png"><img src="assets/figures/Dynamics.png" alt="三次独立重复的四条动力学指标"></a>
+<nav><a href="assets/figures/Dynamics.pdf">PDF</a><a href="assets/figures/Dynamics.svg">SVG</a><a href="assets/figures/Dynamics.png">PNG</a><a href="assets/figures/trends.csv">作图数据</a><a href="assets/figures/windows.csv">分窗统计</a></nav></article>
+<article><h2>哪些接触持续出现？</h2>
+<p>两幅图按同一顺序展示初始接触的 18 个残基。上图统计与配体距离小于 4 Å 的帧占比，下图显示 Cα 相对各自均值的波动。统计窗口为最后 1 ns，每条轨迹有 100 帧坐标。</p>
+<a href="assets/figures/Contacts.png"><img src="assets/figures/Contacts.png" alt="逐残基的接触占有率与 Cα 波动"></a>
+<nav><a href="assets/figures/Contacts.pdf">PDF</a><a href="assets/figures/Contacts.svg">SVG</a><a href="assets/figures/Contacts.png">PNG</a><a href="assets/figures/residues.csv">逐残基表</a></nav></article>
+<h2>回到数据</h2><aside><p>每条轨迹保留 301 帧坐标。前 250 ps 每 2 ps 一帧，后续每 10 ps 一帧。全程每 2 ps 留有原始统计，共 1,001 行。所有可复算时刻均已比对。短时间内的位移不能用于推断亲和力、活性或长期稳定性。</p></aside>
+<nav><a href="assets/figures/replicates.csv">按重复汇总</a><a href="assets/figures/Results.md">中英文图注</a><a href="assets/figures/quality.json">质控记录</a><a href="references/使用说明.md">使用说明</a></nav>
+</main><footer><code>$gmx-md-figure</code>　复算随附的 9IHN 轨迹，核对三个重复并导出科研图。</footer></html>

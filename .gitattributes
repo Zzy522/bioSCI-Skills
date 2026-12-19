@@ -1,0 +1,10 @@
+# Archive hashes include the original line endings and fixed-width topology fields.
+Skills/gmx-md-figure/assets/9ihn/** -text
+Skills/gmx-md-figure/assets/9ihn/system/md.top whitespace=-blank-at-eol
+Skills/gmx-md-figure/assets/9ihn/system/ions.itp whitespace=-blank-at-eof
+# Preserve CSV writer and Matplotlib SVG exports verbatim.
+Skills/gmx-md-figure/assets/**/*.csv -text whitespace=cr-at-eol
+Skills/gmx-md-figure/assets/figures/*.svg -text whitespace=-blank-at-eol
+*.xtc binary
+*.mp4 binary
+*.gif binary

@@ -1,12 +1,37 @@
 # bioSCI-Skills
 
-我们用高级 Agent 把实际科研项目中的操作、判断依据和核验步骤蒸馏成可复用的 Skills。这里的第一个工具是 **[vina-dock-figure](Skills/vina-dock-figure/)**，用于蛋白质与小分子对接、共晶验证和科研作图。
+我们把实际科研项目中的操作、判断依据和核验步骤整理成可复用的 Agent Skills。这里有两个独立工具，分别用于寻找结合姿势和跟踪姿势随时间的变化。
 
-![vina-dock-figure 分子对接与科研作图。人源 CRBN 口袋中的 S 型泊马度胺代表构象，画面为同一构象的视角旋转](docs/images/vina-dock-figure.gif)
+[快速上手](#快速上手) · [分子动力学案例](#分子动力学) · [分子对接案例](#分子对接)
 
-[快速上手](#快速上手) · [使用说明](Skills/vina-dock-figure/references/使用说明.md) · [案例与数据来源](Skills/vina-dock-figure/references/案例记录.md) · [Skill 入口](Skills/vina-dock-figure/SKILL.md)
+[![gmx-md-figure 分子动力学与科研作图。NLRP3 口袋中的 BAL-1516 与配体重原子 RMSD 同步回放](docs/images/gmx-md-figure.gif)](Skills/gmx-md-figure/)
 
-## 用一个共晶结构检验对接结果
+**[gmx-md-figure](Skills/gmx-md-figure/SKILL.md)** · [使用说明](Skills/gmx-md-figure/references/使用说明.md) · 32 秒宣传片 [横版 MP4](docs/videos/gmx-md-figure-16x9.mp4?raw=true) / [竖版 MP4](docs/videos/gmx-md-figure-9x16.mp4?raw=true)
+
+[![vina-dock-figure 分子对接与科研作图。人源 CRBN 口袋中的 S 型泊马度胺代表构象，画面为同一构象的视角旋转](docs/images/vina-dock-figure.gif)](Skills/vina-dock-figure/)
+
+**[vina-dock-figure](Skills/vina-dock-figure/SKILL.md)** · [使用说明](Skills/vina-dock-figure/references/使用说明.md) · [案例与数据来源](Skills/vina-dock-figure/references/案例记录.md)
+
+## 分子动力学
+
+**配体在口袋里移动了多少？** 我们以 [PDB 9IHN](https://www.rcsb.org/structure/9IHN) 的 NLRP3 与 BAL-1516 复合物为起点，回放三条各 2 ns 的 GROMACS 轨迹。每条轨迹使用不同的初速度。对齐时只用起始配体 8 Å 内的口袋主链，配体本身不参与拟合。
+
+分子动力学动图取自种子 73121，每 20 ps 显示一个实际构象。青色线框是最小化前的参考姿势，右下角是当前帧的配体重原子 RMSD。完整宣传片以 10 ps 间隔回放，并展示三次重复和科研图。
+
+| 位移与接触随时间的变化 | 哪些残基持续接触配体？ |
+|:---:|:---:|
+| [![配体及口袋 RMSD、起始接触保留率和最近重原子距离](Skills/gmx-md-figure/assets/figures/Dynamics.png)](Skills/gmx-md-figure/assets/figures/Dynamics.pdf) | [![最初接触配体的 18 个残基在最后 1 ns 的接触占有率与 Cα 波动](Skills/gmx-md-figure/assets/figures/Contacts.png)](Skills/gmx-md-figure/assets/figures/Contacts.pdf) |
+| 每点为 50 ps 窗口均值。[PDF](Skills/gmx-md-figure/assets/figures/Dynamics.pdf) · [SVG](Skills/gmx-md-figure/assets/figures/Dynamics.svg) · [分窗数据](Skills/gmx-md-figure/assets/figures/trends.csv) | 以 4 Å 为接触阈值。[PDF](Skills/gmx-md-figure/assets/figures/Contacts.pdf) · [SVG](Skills/gmx-md-figure/assets/figures/Contacts.svg) · [逐残基表](Skills/gmx-md-figure/assets/figures/residues.csv) |
+
+最后 1 ns，配体重原子 RMSD 的三次均值分别为 0.903、0.813 和 0.877 Å，等权汇总为 **0.864 ± 0.046 Å**（重复间均值 ± 样本标准差）。这组数据描述短程位移，不能据此判断长期稳定性、亲和力或活性。
+
+每条轨迹的原始统计表每 2 ps 记录一次，最后 1 ns 有 500 个观测。留存坐标在前 250 ps 每 2 ps 一帧，续跑段每 10 ps 一帧。仅用最后 1 ns 的 100 帧坐标复算，结果为 0.872 ± 0.041 Å。独立重复数始终为 3。
+
+[按重复汇总](Skills/gmx-md-figure/assets/figures/replicates.csv) · [中英文图注](Skills/gmx-md-figure/assets/figures/Results.md) · [质控记录](Skills/gmx-md-figure/assets/figures/quality.json) · [案例与数据来源](Skills/gmx-md-figure/references/案例记录.md)
+
+## 分子对接
+
+### 用一个共晶结构检验对接结果
 
 把泊马度胺从人源 CRBN 的共晶结构中取出，再从 SMILES 独立生成起始构象，能找回原来的结合姿势吗？
 
@@ -20,7 +45,7 @@
 
 这个结果回答了在已知口袋中能否重现晶体姿势。它不能代表对未知靶点的预测精度。
 
-## 从评分表看候选分子的结构
+### 从评分表看候选分子的结构
 
 用同一个 CRBN 受体和搜索框比较 8 个分子。下图按各分子五次首位评分的中位数从低到高排列，展示前三个结构。对照它们的氨基和羰基位置，可以更快看出分子间的差别。
 
@@ -28,9 +53,9 @@
 
 [查看 8 个分子的原始评分表](Skills/vina-dock-figure/assets/crbn/screening.csv) · [打开候选结构 PDF](Skills/vina-dock-figure/assets/crbn/examples/Candidates.pdf)
 
-`shortlist` 读取已有评分表，支持自选 Top N，输出入选 CSV、分页图和每个分子的独立 SVG。宣传片的“一万选十”是规模示意。本仓库的 `run` 每次计算一个配体，批量任务需另行调度。
+`shortlist` 读取已有评分表，支持自选 Top N，输出入选 CSV、分页图和每个分子的独立 SVG。宣传片的“一万选十”是规模示意。`vina-dock-figure` 的 `run` 每次计算一个配体，批量任务需另行调度。
 
-## 两种不同的口袋画法
+### 两种不同的口袋画法
 
 | CRBN · S 型沙利度胺 | IDO1 · 吲哚-3-甲醛 |
 |:---:|:---:|
@@ -41,13 +66,38 @@
 
 ## 快速上手
 
-**只想看图**　点击上方任一图片，或下载仓库后用浏览器打开 `Skills/vina-dock-figure/示例图册.html`。浏览图册无需安装计算软件。
+**先看效果**　下载仓库后，用浏览器打开对应 Skill 目录中的 [分子动力学图册](Skills/gmx-md-figure/示例图册.html) 或 [分子对接图册](Skills/vina-dock-figure/示例图册.html)。查看图册无需安装计算软件。
 
-**通过 Agent 使用**　把整个 [vina-dock-figure 文件夹](Skills/vina-dock-figure/) 放入智能体的技能目录，保留其中的 `assets`、`references` 和 `scripts`。可在支持本地 Skills 与脚本执行的 WorkBuddy、Codex 等环境中按各自方式加载。下面是一条 Codex 调用示例。
+**通过 Agent 使用**　从 [Skills](Skills/) 中选择 `gmx-md-figure` 或 `vina-dock-figure`，将完整文件夹放入智能体的技能目录。两者可以并存。WorkBuddy、Codex 等支持本地 Skills 的智能体还需具备脚本执行权限和相应的科学计算环境。可直接尝试以下请求。
+
+> 用 $gmx-md-figure 复算内置的 9IHN 存档，按初速度汇总最后 1 ns 的配体 RMSD，给我接触占有率图、Cα RMSF 图和中文结果。
 
 > 用 $vina-dock-figure 重绘内置的 CRBN 与泊马度胺案例，给我共晶叠图、口袋测距图和可编辑的 PyMOL 会话。保留原构象，不重新对接。
 
-**通过命令行复现**　以下命令从仓库根目录运行。完整环境在 Linux x86_64 和 Python 3.12 上验证过。首次安装依赖需要联网，内置案例可离线重绘。
+**通过命令行复现**　以下命令从仓库根目录运行，按需选择一个或两个独立环境。已在 Linux x86_64 和 Python 3.12 上验证。首次安装依赖需要联网，内置案例可离线复现。每次运行请使用新的输出目录。
+
+### 复算分子动力学轨迹
+
+```bash
+S="Skills/gmx-md-figure"
+python3.12 -m venv .venv-md
+P=".venv-md/bin/python"
+"$P" -m pip install -r "$S/requirements.txt"
+"$P" "$S/scripts/workflow.py" doctor
+"$P" "$S/scripts/workflow.py" example --out results/9ihn
+```
+
+先看 `results/9ihn/Results.md` 和 `replicates.csv`，再打开 `Dynamics.pdf` 和 `Contacts.pdf`。这一步只复算已有数据，无需 GROMACS。
+
+| 你手里的材料 | 使用入口 | 参考文件 |
+|---|---|---|
+| 参考 GRO 和已有 XTC | `index` 生成映射草稿，核对后用 `analyze` 复算 | [轨迹输入与时间轴](Skills/gmx-md-figure/references/轨迹输入.md) |
+| 已参数化并装盒的溶质 | `prepare` 加水、加盐和最小化，`run` 分阶段运行 | [GROMACS 运行说明](Skills/gmx-md-figure/references/GROMACS.md) |
+| 本工具生成的任务与检查点 | `extend` 续跑，`collect` 按独立初速度汇总 | [续跑和质控](Skills/gmx-md-figure/references/GROMACS.md) |
+
+新模拟需另装 GROMACS 并核实拓扑、力场、质子化和约束。对接得到的三维姿势可作为建模起点，仍需完成参数化。`run` 默认只生成计划，正式计算使用 `--mode production`。
+
+### 复现分子对接与候选结构图
 
 ```bash
 S="Skills/vina-dock-figure"
@@ -71,4 +121,4 @@ P=".venv-vina/bin/python"
 | 已核实的受体、口袋与配体 | `run` 对接、汇总并出图 | [单配体配置](Skills/vina-dock-figure/assets/crbn/run.json) |
 | 含 `id,smiles,score` 的 CSV | `shortlist` 排序并绘制结构 | [示例 CSV](Skills/vina-dock-figure/assets/crbn/screening.csv) |
 
-更换体系时，请重新核对物种、受体状态、口袋、配体手性和辅基。具体准备方法、参数与交付文件见[使用说明](Skills/vina-dock-figure/references/使用说明.md)。
+更换体系时，请重新核对物种、受体状态、口袋、配体手性和辅基。具体准备方法、参数与交付文件见[对接使用说明](Skills/vina-dock-figure/references/使用说明.md)。
