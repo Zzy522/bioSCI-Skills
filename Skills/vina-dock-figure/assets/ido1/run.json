@@ -1,0 +1,10 @@
+{
+  "name": "IAld",
+  "receptor_pdb": "calc/5WMU_holo.pdb",
+  "receptor_pdbqt": "calc/Sa.pdbqt",
+  "native_sdf": "Trp_native.sdf",
+  "size": [18, 18, 18],
+  "smiles": "O=Cc1c[nH]c2ccccc12",
+  "inchikey": "OLNJUISKUQQNIM-UHFFFAOYSA-N",
+  "residues": ["A:379", "A:163", "A:130", "A:264", "A:501"]
+}

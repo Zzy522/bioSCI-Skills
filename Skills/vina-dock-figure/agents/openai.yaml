@@ -1,0 +1,3 @@
+interface:
+  display_name: "分子对接与 PyMOL 作图"
+  short_description: "从口袋依据、Vina 对接与回对接到 PyMOL 会话及论文插图"

@@ -1,0 +1,17 @@
+{
+  "name": "S-POM",
+  "receptor_pdb": "input/receptor.pdb",
+  "pose_sdf": "calc/S-POM.sdf",
+  "vina_score": -9.573,
+  "residues": [
+    "B:378",
+    "B:380",
+    "B:400"
+  ],
+  "rotation": [
+    128.48,
+    62.45,
+    170.04
+  ],
+  "panel": ""
+}

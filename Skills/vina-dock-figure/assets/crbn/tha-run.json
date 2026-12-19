@@ -1,0 +1,36 @@
+{
+  "seeds": [
+    1103,
+    2207,
+    3301,
+    4409,
+    5501
+  ],
+  "center": [
+    9.1258,
+    55.1349,
+    -3.1641
+  ],
+  "size": [
+    20.0,
+    20.0,
+    20.0
+  ],
+  "exhaustiveness": 24,
+  "name": "S-THA",
+  "smiles": "O=C1CC[C@H](N2C(=O)c3ccccc3C2=O)C(=O)N1",
+  "inchikey": "UEJJHQNACJXSKW-VIFPVBQESA-N",
+  "receptor_pdb": "input/receptor.pdb",
+  "receptor_pdbqt": "input/receptor.pdbqt",
+  "residues": [
+    "B:378",
+    "B:380",
+    "B:400"
+  ],
+  "rotation": [
+    128.48,
+    62.45,
+    170.04
+  ],
+  "panel": ""
+}

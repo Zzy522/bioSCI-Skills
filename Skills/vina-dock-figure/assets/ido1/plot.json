@@ -1,0 +1,7 @@
+{
+  "name": "IAld",
+  "receptor_pdb": "calc/5WMU_holo.pdb",
+  "pose_sdf": "calc/poses/Sa_IAld_representative.sdf",
+  "vina_score": -7.236,
+  "residues": ["A:379", "A:163", "A:130", "A:264", "A:501"]
+}

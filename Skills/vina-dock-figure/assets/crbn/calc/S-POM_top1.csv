@@ -1,0 +1,11 @@
+role,seed,rank,score_kcal_mol,native_heavy_RMSD_A
+control,1103,1,-9.566,0.3152
+control,2207,1,-9.546,0.3176
+control,3301,1,-9.553,0.3239
+control,4409,1,-9.532,0.3158
+control,5501,1,-9.557,0.3133
+ligand,1103,1,-9.588,
+ligand,2207,1,-9.49,
+ligand,3301,1,-9.573,
+ligand,4409,1,-9.556,
+ligand,5501,1,-9.584,

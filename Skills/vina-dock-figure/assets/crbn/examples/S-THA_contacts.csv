@@ -1,0 +1,14 @@
+chain_resi,resn,receptor_atom,ligand_element,ligand_pymol_index,distance_A,shown
+B:378,HIS,ND1,O,18,2.82575,True
+B:386,TRP,CZ2,O,8,2.95397,False
+B:380,TRP,N,O,1,3.10322,True
+B:400,TRP,NE1,C,4,3.2902,True
+B:351,ASN,ND2,O,16,3.33629,False
+B:352,PRO,CD,O,18,3.36629,False
+B:402,PHE,CE2,O,1,3.37803,False
+B:379,SER,CA,O,1,3.58796,False
+B:377,GLU,O,O,8,3.59973,False
+B:353,HIS,NE2,C,12,3.68548,False
+B:357,HIS,NE2,O,16,4.16711,False
+B:350,VAL,O,O,18,4.43606,False
+B:381,PHE,N,O,1,4.93628,False

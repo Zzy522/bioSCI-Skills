@@ -1,0 +1,7 @@
+.venv/
+.venv-vina/
+__pycache__/
+*.py[cod]
+/results/
+.env
+.DS_Store

@@ -1,0 +1,11 @@
+rdkit==2025.3.2
+numpy==2.3.4
+scipy==1.16.1
+gemmi==0.7.5
+meeko==0.8.0
+vina==1.2.7
+biopython==1.85
+pymol-open-source==3.2.0a0.post5859
+matplotlib==3.10.6
+pillow==11.3.0
+pymupdf==2.2

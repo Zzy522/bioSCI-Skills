@@ -1,0 +1,37 @@
+{
+  "name": "S-POM",
+  "receptor_pdb": "input/receptor.pdb",
+  "receptor_pdbqt": "input/receptor.pdbqt",
+  "smiles": "Nc1cccc2C(=O)N([C@H]3CCC(=O)NC3=O)C(=O)c12",
+  "inchikey": "UVSMNLNDYGZFPF-QMMMGPOBSA-N",
+  "center": [
+    9.1258,
+    55.1349,
+    -3.1641
+  ],
+  "size": [
+    20,
+    20,
+    20
+  ],
+  "seeds": [
+    1103,
+    2207,
+    3301,
+    4409,
+    5501
+  ],
+  "exhaustiveness": 24,
+  "native_sdf": "input/Y70_crystal.sdf",
+  "residues": [
+    "B:378",
+    "B:380",
+    "B:400"
+  ],
+  "rotation": [
+    128.48,
+    62.45,
+    170.04
+  ],
+  "panel": ""
+}
